@@ -1,0 +1,276 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Mes candidatures - Plateforme Stages</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f2f5fc;
+            color: #26345c;
+            padding: 30px 15px;
+        }
+
+        header {
+            background: linear-gradient(120deg, #101c65, #087ee5);
+            color: white;
+            padding: 22px 8%;
+            border-radius: 12px;
+            max-width: 1100px;
+            margin: 0 auto 30px;
+        }
+
+        header h1 {
+            font-size: 25px;
+        }
+
+        header p {
+            margin-top: 8px;
+            opacity: 0.9;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        .resume {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 15px #00000008;
+        }
+
+        .resume h2 {
+            color: #1736a5;
+            margin-bottom: 10px;
+        }
+
+        .nombre {
+            font-size: 30px;
+            font-weight: bold;
+            color: #087ee5;
+        }
+
+        .table-container {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px #00000008;
+            overflow-x: auto;
+        }
+
+        .table-container h2 {
+            color: #1736a5;
+            margin-bottom: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 650px;
+        }
+
+        th, td {
+            padding: 17px 15px;
+            border-bottom: 1px solid #e5eaf5;
+            text-align: left;
+        }
+
+        th {
+            background: #1736a5;
+            color: white;
+        }
+
+        tr:hover td {
+            background: #f7f9ff;
+        }
+
+        .statut {
+            display: inline-block;
+            padding: 8px 13px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .attente {
+            background: #fff3cd;
+            color: #a66a00;
+        }
+
+        .acceptee {
+            background: #d1fae5;
+            color: #047857;
+        }
+
+        .refusee {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+
+        .vide {
+            text-align: center;
+            padding: 35px;
+            color: #64748b;
+        }
+
+        .actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 25px;
+        }
+
+        .bouton {
+            display: inline-block;
+            padding: 12px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            background: linear-gradient(120deg, #101c65, #087ee5);
+            color: white;
+            font-weight: bold;
+        }
+
+        .bouton:hover {
+            opacity: 0.85;
+        }
+
+        .secondaire {
+            background: #64748b;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px 10px;
+            color: #64748b;
+        }
+
+        @media(max-width: 600px) {
+            body {
+                padding: 15px 10px;
+            }
+
+            header {
+                padding: 22px;
+            }
+
+            .table-container {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>PLATEFORME STAGES</h1>
+    <p>Suivez facilement l'évolution de vos candidatures.</p>
+</header>
+
+<div class="container">
+
+    <section class="resume">
+        <h2>Mon suivi de candidatures</h2>
+
+        <div class="nombre">{{ candidatures|length }}</div>
+
+        <p>Candidature(s) envoyée(s)</p>
+    </section>
+
+    <section class="table-container">
+
+        <h2>Historique de mes candidatures</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Offre de stage</th>
+                    <th>Entreprise</th>
+                    <th>Date de candidature</th>
+                    <th>Statut</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for candidature in candidatures %}
+
+                <tr>
+                    <td>{{ candidature.offre.titre }}</td>
+
+                    <td>{{ candidature.offre.entreprise.nom }}</td>
+
+                    <td>
+                        {{ candidature.date_candidature|date:"d/m/Y" }}
+                    </td>
+
+                    <td>
+                        {% if candidature.statut == "En attente" %}
+                            <span class="statut attente">
+                                En attente
+                            </span>
+
+                        {% elif candidature.statut == "Acceptée" %}
+                            <span class="statut acceptee">
+                                Acceptée
+                            </span>
+
+                        {% elif candidature.statut == "Refusée" %}
+                            <span class="statut refusee">
+                                Refusée
+                            </span>
+
+                        {% endif %}
+                    </td>
+                </tr>
+
+                {% empty %}
+
+                <tr>
+                    <td colspan="4" class="vide">
+                        <h3>Aucune candidature pour le moment</h3>
+                        <p>
+                            Consultez les offres disponibles et postulez
+                            pour votre prochain stage.
+                        </p>
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+        </table>
+
+        <div class="actions">
+            <a href="{% url 'tableau_de_bord' %}" class="bouton secondaire">
+                Retour au tableau de bord
+            </a>
+
+            <a href="{% url 'offres_stage' %}" class="bouton">
+                Découvrir les offres
+            </a>
+        </div>
+
+    </section>
+
+</div>
+
+<footer>
+    © 2026 Plateforme Stages - Tous droits réservés.
+</footer>
+
+</body>
+</html>

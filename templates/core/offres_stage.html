@@ -1,0 +1,287 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Offres de stage</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f2f5fc;
+            color: #26345c;
+        }
+
+        header {
+            background: linear-gradient(120deg, #101c65, #087ee5);
+            color: white;
+            padding: 25px 8%;
+        }
+
+        header h1 {
+            font-size: 28px;
+        }
+
+        nav {
+            margin-top: 18px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-right: 25px;
+        }
+
+        .container {
+            width: 85%;
+            max-width: 1150px;
+            margin: 40px auto;
+        }
+
+        .intro {
+            margin-bottom: 30px;
+        }
+
+        .intro h2 {
+            font-size: 27px;
+            margin-bottom: 10px;
+        }
+
+        .offres {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 22px;
+        }
+
+        .carte {
+            background: white;
+            padding: 25px;
+            border-radius: 14px;
+            box-shadow: 0 5px 20px #00000010;
+            border: 1px solid #e5eaf5;
+        }
+
+        .carte h3 {
+            color: #0759bd;
+            margin-bottom: 12px;
+        }
+
+        .entreprise {
+            color: #64748b;
+            margin-bottom: 15px;
+        }
+
+        .carte p {
+            margin: 12px 0;
+            line-height: 1.5;
+        }
+
+        .bouton {
+            display: inline-block;
+            background: #087ee5;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 7px;
+            text-decoration: none;
+            margin-top: 15px;
+        }
+
+        .bouton:hover {
+            background: #101c65;
+        }
+
+        .vide {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #64748b;
+        }
+
+            .actions {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-top: 20px;
+}
+        .bouton {
+            background: linear-gradient(120deg, #101c65, #087ee5);
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            text-decoration: none;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .bouton:hover {
+            opacity: 0.85;
+        }
+
+        .recherche-box {
+            background: white;
+            padding: 25px;
+            border-radius: 14px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 20px #00000010;
+        }
+
+        .form-recherche {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .form-recherche input,
+        .form-recherche select {
+            flex: 1;
+            min-width: 200px;
+            padding: 13px;
+            border: 1px solid #dce3ef;
+            border-radius: 8px;
+            font-size: 15px;
+        }
+
+        .btn-rechercher {
+            background: linear-gradient(120deg, #101c65, #087ee5);
+            color: white;
+            padding: 13px 25px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .btn-reinitialiser {
+            display: inline-block;
+            padding: 13px 20px;
+            color: #0759bd;
+            text-decoration: none;
+            border: 1px solid #0759bd;
+            border-radius: 8px;
+        }
+
+    </style>
+</head>
+
+<body>
+    {% if messages %}
+    {% for message in messages %}
+        <div class="message">
+            {{ message }}
+        </div>
+    {% endfor %}
+{% endif %}
+
+<header>
+    <h1>PLATEFORME STAGES</h1>
+    <nav>
+        <a href="{% url 'accueil' %}">Accueil</a>
+        <a href="{% url 'tableau_de_bord' %}">Mon espace</a>
+        <a href="{% url 'offres_stage' %}">Offres de stage</a>
+    </nav>
+</header>
+
+<div class="container">
+
+    <div class="intro">
+        <h2>Découvrez nos offres de stage</h2>
+        <p>Trouvez le stage qui correspond à votre formation et à vos ambitions.</p>
+    </div>
+
+    <div class="offres">
+
+
+        <div class="recherche-box">
+            <h3 style="margin-bottom: 18px;">Rechercher un stage</h3>
+
+            <form method="GET" action="{% url 'offres_stage' %}" class="form-recherche">
+
+                <input
+                    type="text"
+                    name="recherche"
+                    placeholder="Rechercher un stage..."
+                    value="{{ recherche }}"
+                >
+
+                <select name="domaine">
+                    <option value="">Tous les domaines</option>
+
+                    {% for d in domaines %}
+                        <option value="{{ d }}"
+                            {% if domaine_selectionne == d %}selected{% endif %}>
+                            {{ d }}
+                        </option>
+                    {% endfor %}
+                </select>
+
+                <button type="submit" class="btn-rechercher">
+                    Rechercher
+                </button>
+
+                <a href="{% url 'offres_stage' %}" class="btn-reinitialiser">
+                    Réinitialiser
+                </a>
+
+            </form>
+        </div>
+
+
+        {% for offre in offres %}
+        <div class="carte">
+            <h3>{{ offre.titre }}</h3>
+
+            <div class="entreprise">
+                {{ offre.entreprise }}
+            </div>
+
+            <p><strong>Domaine :</strong> {{ offre.domaine }}</p>
+            <p><strong>Durée :</strong> {{ offre.duree }}</p>
+            <p>{{ offre.description|truncatewords:25 }}</p>
+            <p><strong>Date limite :</strong> {{ offre.date_limite }}</p>
+
+            
+            <div class="actions">
+                <a href="{% url 'detail_offre' offre.id %}" class="bouton">
+                   Voir les détails
+               </a>
+
+                <form method="POST"
+                    action="{% url 'postuler' offre.id %}">
+                    {% csrf_token %}
+                    <button type="submit" class="bouton">
+                        Postuler maintenant
+                    </button>
+                </form>
+            </div>
+
+        </div>
+
+        {% empty %}
+        <div class="vide">
+            <h3>Aucune offre disponible</h3>
+            <p>Revenez bientôt pour découvrir de nouvelles opportunités.</p>
+        </div>
+        {% endfor %}
+
+    </div>
+</div>
+
+<footer>
+    © 2026 Plateforme Stages - Tous droits réservés
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,301 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Espace étudiant - Plateforme Stages</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f7fc;
+            color: #26344a;
+        }
+
+        header {
+            background: #102b70;
+            color: white;
+            padding: 22px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        header h2 { font-size: 23px; }
+
+        header a, .bouton {
+            color: white;
+            text-decoration: none;
+            background: #087cf0;
+            padding: 11px 18px;
+            border-radius: 7px;
+            display: inline-block;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1100px;
+            margin: 40px auto;
+        }
+
+        .welcome {
+            background: linear-gradient(120deg, #123b91, #087cf0);
+            color: white;
+            padding: 35px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+        }
+
+        .welcome h1 { margin-bottom: 12px; }
+
+        .section-title {
+            color: #123b91;
+            margin: 30px 0 20px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .card, .profile, .offer {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.06);
+        }
+
+        .card h3 {
+            color: #1455ad;
+            margin-bottom: 12px;
+        }
+
+        .card p {
+            color: #65738a;
+            line-height: 1.7;
+        }
+
+        .stat-number {
+            font-size: 30px;
+            font-weight: bold;
+            color: #087cf0;
+            margin-bottom: 8px;
+        }
+
+        .profile h2 {
+            margin-bottom: 20px;
+            color: #123b91;
+        }
+
+        .profile p {
+            padding: 13px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .offers-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .offer h3 {
+            color: #1455ad;
+            margin-bottom: 12px;
+        }
+
+        .offer p {
+            color: #65738a;
+            line-height: 1.6;
+            margin-bottom: 10px;
+        }
+
+        .offer .bouton {
+            margin-top: 10px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #777;
+        }
+
+        @media(max-width: 600px) {
+            header { padding: 20px; }
+            .container { width: 94%; }
+            .welcome { padding: 25px; }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>PLATEFORME STAGES</h2>
+
+    <div style="display:flex; gap:15px; align-items:center; flex-wrap:wrap;">
+
+        <a href="/">Accueil</a>
+
+        <a href="{% url 'mes_notifications' %}"
+           style="position:relative; background:#ffffff;
+                  color:#123b91; padding:11px 16px;
+                  border-radius:8px; text-decoration:none;
+                  font-weight:bold;">
+
+            🔔 Notifications
+
+            {% if nombre_notifications > 0 %}
+                <span style="background:#dc3545; color:white;
+                             border-radius:50%; padding:3px 7px;
+                             font-size:12px;">
+                    {{ nombre_notifications }}
+                </span>
+            {% endif %}
+
+        </a>
+
+    </div>
+</header>
+
+<div class="container">
+
+    <section class="welcome">
+        <h1>Bienvenue {{ request.user.username }} !</h1>
+        <p>
+            Heureux de vous retrouver sur votre espace étudiant.
+            Construisez votre avenir professionnel avec nous.
+        </p>
+    </section>
+
+    <h2 class="section-title">Mon espace étudiant</h2>
+
+    <section class="cards">
+        <div class="card">
+            <h3>Mon profil</h3>
+            <p>Consultez vos informations personnelles et votre formation.</p>
+        </div>
+
+        <div class="card">
+            <h3>Offres de stage</h3>
+            <p>Découvrez les opportunités de stage disponibles.</p>
+            <a href="{% url 'offres_stage' %}" class="bouton">
+                Voir les offres
+            </a>
+        </div>
+
+        <div class="card">
+            <h3>Mes candidatures</h3>
+            <p>Suivez l'évolution de vos demandes de stage.</p>
+            <a href="{% url 'mes_candidatures' %}" class="bouton">
+                Voir mes candidatures
+            </a>
+        </div>
+    </section>
+
+    <h2 class="section-title">Mes statistiques</h2>
+
+    <section class="cards">
+        <div class="card">
+            <div class="stat-number">{{ total_candidatures }}</div>
+            <p>Candidatures envoyées</p>
+        </div>
+
+        <div class="card">
+            <div class="stat-number">{{ candidatures_en_attente }}</div>
+            <p>Candidatures en attente</p>
+        </div>
+
+        <div class="card">
+            <div class="stat-number">{{ candidatures_acceptees }}</div>
+            <p>Candidatures acceptées</p>
+        </div>
+
+        <div class="card">
+            <div class="stat-number">{{ candidatures_refusees }}</div>
+            <p>Candidatures refusées</p>
+        </div>
+
+      <div class="card">
+            <h3>Mon CV</h3>
+            <p>Déposez ou mettez à jour votre CV pour vos candidatures.</p>
+
+            <a href="{% url 'ajouter_cv' %}" class="bouton">
+                Gérer mon CV
+            </a>
+        </div>
+    </section>
+
+    <h2 class="section-title">Les dernières offres de stage</h2>
+
+    <section class="offers-list">
+        {% for offre in offres %}
+            <div class="offer">
+                <h3>{{ offre.titre }}</h3>
+
+                <p><strong>Entreprise :</strong>
+                    {{ offre.entreprise }}</p>
+
+                <p><strong>Domaine :</strong>
+                    {{ offre.domaine }}</p>
+
+                <p><strong>Durée :</strong>
+                    {{ offre.duree }}</p>
+
+                <p>{{ offre.description|truncatewords:20 }}</p>
+
+                <a href="{% url 'offres_stage' %}" class="bouton">
+                    Consulter les offres
+                </a>
+            </div>
+        {% empty %}
+            <div class="offer">
+                <p>Aucune offre de stage disponible pour le moment.</p>
+            </div>
+        {% endfor %}
+    </section>
+
+    <h2 class="section-title">Mes informations personnelles</h2>
+
+    <section class="profile">
+        {% if etudiant %}
+            <p><strong>Nom d'utilisateur :</strong>
+                {{ etudiant.utilisateur.username }}</p>
+
+            <p><strong>Email :</strong>
+                {{ etudiant.utilisateur.email }}</p>
+
+            <p><strong>Téléphone :</strong>
+                {{ etudiant.telephone }}</p>
+
+            <p><strong>Formation :</strong>
+                {{ etudiant.formation }}</p>
+
+            <p><strong>Niveau :</strong>
+                {{ etudiant.niveau }}</p>
+
+            <p><strong>Adresse :</strong>
+                {{ etudiant.adresse }}</p>
+        {% else %}
+            <p>Aucun profil étudiant trouvé.</p>
+        {% endif %}
+    </section>
+
+</div>
+
+<footer>
+    © 2026 Plateforme Stages - Tous droits réservés.
+</footer>
+
+</body>
+</html>

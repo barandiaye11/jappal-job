@@ -1,0 +1,101 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Déposer mon CV</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f5fc;
+            color: #26345c;
+            padding: 30px 15px;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: 50px auto;
+            background: white;
+            padding: 35px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px #00000010;
+        }
+
+        h1 {
+            color: #123b91;
+            margin-bottom: 15px;
+        }
+
+        input[type="file"] {
+            display: block;
+            margin: 25px 0;
+            width: 100%;
+        }
+
+        button, .bouton {
+            display: inline-block;
+            background: #087ee5;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .message {
+            padding: 12px;
+            background: #e4f7ec;
+            margin-bottom: 15px;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Déposer mon CV</h1>
+
+    <p>Sélectionnez votre CV au format PDF (maximum 5 Mo).</p>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="message">{{ message }}</div>
+        {% endfor %}
+    {% endif %}
+
+    {% if etudiant.cv %}
+        <p>Votre CV est déjà enregistré.</p>
+        <p>
+            <a href="{{ etudiant.cv.url }}" target="_blank">
+                Consulter mon CV
+            </a>
+        </p>
+    {% endif %}
+
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <input type="file"
+               name="cv"
+               accept=".pdf,application/pdf"
+               required>
+
+        <button type="submit">Envoyer mon CV</button>
+    </form>
+
+    <p>
+        <a href="{% url 'tableau_de_bord' %}" class="bouton">
+            Retour au tableau de bord
+        </a>
+    </p>
+
+</div>
+
+</body>
+</html>
+

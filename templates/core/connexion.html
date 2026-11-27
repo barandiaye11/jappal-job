@@ -1,0 +1,191 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Connexion - Plateforme Stages</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #071b55, #0759c7, #1685ed);
+            padding: 20px;
+        }
+
+        .login-container {
+            background: white;
+            width: 100%;
+            max-width: 430px;
+            padding: 40px 35px;
+            border-radius: 18px;
+            box-shadow: 0 15px 45px rgba(0,0,0,0.25);
+        }
+
+        .logo {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .logo h1 {
+            color: #123b91;
+            font-size: 27px;
+            margin-bottom: 10px;
+        }
+
+        .logo p {
+            color: #777;
+            font-size: 14px;
+        }
+
+        .login-container h2 {
+            text-align: center;
+            color: #26344a;
+            margin-bottom: 25px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: bold;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            outline: none;
+            font-size: 15px;
+            transition: 0.3s;
+        }
+
+        .form-group input:focus {
+            border-color: #087cf0;
+            box-shadow: 0 0 5px rgba(8,124,240,0.3);
+        }
+
+        .btn-login {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(90deg, #123b91, #087cf0);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn-login:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 7px 15px rgba(8,124,240,0.3);
+        }
+
+        .register-link {
+            text-align: center;
+            margin-top: 25px;
+            color: #666;
+            font-size: 14px;
+        }
+
+        .register-link a {
+            color: #087cf0;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .register-link a:hover {
+            text-decoration: underline;
+        }
+
+        .messages {
+            margin-bottom: 18px;
+            color: #c0392b;
+            background: #fdecea;
+            padding: 12px;
+            border-radius: 7px;
+        }
+
+        @media(max-width: 480px) {
+            .login-container {
+                padding: 30px 22px;
+            }
+
+            .logo h1 {
+                font-size: 23px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="login-container">
+
+    <div class="logo">
+        <h1>PLATEFORME STAGES</h1>
+        <p>Construisez votre avenir professionnel</p>
+    </div>
+
+    <h2>Bienvenue !</h2>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="messages">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <div class="form-group">
+            <label>Nom d'utilisateur</label>
+            <input type="text"
+                   name="username"
+                   placeholder="Entrez votre nom d'utilisateur"
+                   required>
+        </div>
+
+        <div class="form-group">
+            <label>Mot de passe</label>
+            <input type="password"
+                   name="password"
+                   placeholder="Entrez votre mot de passe"
+                   required>
+        </div>
+
+        <button type="submit" class="btn-login">
+            Se connecter
+        </button>
+
+    </form>
+
+    <div class="register-link">
+        Pas encore de compte ?
+        <a href="{% url 'inscription' %}">S'inscrire</a>
+    </div>
+
+</div>
+
+</body>
+</html>

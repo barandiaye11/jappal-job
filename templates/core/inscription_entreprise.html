@@ -1,0 +1,112 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inscription entreprise</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f5fc;
+            padding: 30px 15px;
+            color: #26345c;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: 30px auto;
+            padding: 35px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px #00000010;
+        }
+
+        h1 {
+            color: #123b91;
+        }
+
+        label {
+            display: block;
+            margin-top: 17px;
+            font-weight: bold;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 13px;
+            margin-top: 8px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            box-sizing: border-box;
+        }
+
+        button {
+            margin-top: 25px;
+            padding: 13px 22px;
+            background: #087ee5;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .message {
+            margin-top: 12px;
+            padding: 12px;
+            background: #fee2e2;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Créer un compte entreprise</h1>
+    <p>Inscrivez votre entreprise sur notre plateforme de stages.</p>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="message">{{ message }}</div>
+        {% endfor %}
+    {% endif %}
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <label>Nom d'utilisateur</label>
+        <input type="text" name="username" required>
+
+        <label>Nom de l'entreprise</label>
+        <input type="text" name="nom" required>
+
+        <label>Email</label>
+        <input type="email" name="email" required>
+
+        <label>Téléphone</label>
+        <input type="text" name="telephone" required>
+
+        <label>Adresse</label>
+        <input type="text" name="adresse" required>
+
+        <label>Description de l'entreprise</label>
+        <textarea name="description" rows="4" required></textarea>
+
+        <label>Mot de passe</label>
+        <input type="password" name="password" required>
+
+        <label>Confirmer le mot de passe</label>
+        <input type="password" name="confirmation" required>
+
+        <button type="submit">Créer mon compte entreprise</button>
+    </form>
+
+</div>
+
+</body>
+</html>
+

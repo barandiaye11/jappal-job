@@ -1,0 +1,1088 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>GalSen_Platefiorme</title>
+  <meta name="description" content="">
+  <meta name="keywords" content="">
+
+  <!-- Favicons -->
+  <link href="{% static 'assets/img/favicon.png' %}" rel="icon">
+
+  <link href="{% static 'assets/img/apple-touch-icon.png' %}" rel="apple-touch-icon">
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300;1,400;1,500;1,600;1,700;1,800&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Jost:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+
+  <!-- Vendor CSS Files -->
+ <link href="{% static 'assets/vendor/bootstrap/css/bootstrap.min.css' %}" rel="stylesheet">
+
+ <link href="{% static 'assets/vendor/bootstrap-icons/bootstrap-icons.css' %}" rel="stylesheet">
+
+ <link href="{% static 'assets/vendor/aos/aos.css' %}" rel="stylesheet">
+
+ <link href="{% static 'assets/vendor/glightbox/css/glightbox.min.css' %}" rel="stylesheet">
+
+ <link href="{% static 'assets/vendor/swiper/swiper-bundle.min.css' %}" rel="stylesheet">
+  <!-- Main CSS File -->
+ <link href="{% static 'assets/css/main.css' %}" rel="stylesheet">
+
+  <!-- =======================================================
+  * Template Name: Arsha
+  * Template URL: https://bootstrapmade.com/arsha-free-bootstrap-html-template-corporate/
+  * Updated: Feb 22 2025 with Bootstrap v5.3.3
+  * Author: BootstrapMade.com
+  * License: https://bootstrapmade.com/license/
+  ======================================================== -->
+</head>
+
+<body class="index-page">
+
+  <header id="header" class="header d-flex align-items-center fixed-top">
+    <div class="container-fluid container-xl position-relative d-flex align-items-center">
+
+  
+        <!-- Uncomment the line below if you also wish to use an image logo -->
+        <!-- <img src="assets/img/logo.webp" alt=""> -->
+                    
+            
+    
+<a href="index.html" class="logo d-flex align-items-center me-auto">
+    <div class="jappal-brand">
+        <div class="jappal-name">
+            JAPPAL <span>JOB</span>
+        </div>
+        <div class="jappal-tagline">
+            Stages • Emplois • Opportunités
+        </div>
+    </div>
+</a>
+
+
+
+    <nav id="navmenu" class="navmenu">
+    <ul>
+        <li><a href="{% url 'accueil' %}" class="active">Accueil</a></li>
+
+        <li><a href="#about">À propos</a></li>
+
+        <li><a href="#contact">Contact</a></li>
+
+        <li><a href="{% url 'connexion' %}">Connexion</a></li>
+
+        <li><a href="{% url 'inscription' %}">Inscription étudiant</a></li>
+
+        <li>
+            <a href="{% url 'inscription_entreprise' %}">
+                Inscription entreprise
+            </a>
+        </li>
+
+
+    </ul>
+
+    <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+   </nav>
+
+      
+    </div>
+  </header>
+
+  <main class="main">
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero section dark-background">
+
+      <div class="container">
+        <div class="row gy-4">
+          <div class="col-lg-6 order-2 order-lg-1 d-flex flex-column justify-content-center" data-aos="zoom-out">
+           <h1>
+             Trouvez votre prochain stage et construisez votre avenir
+           </h1>   
+             <p>
+              Notre plateforme facilite la recherche de stages,
+              la publication des offres et la gestion des candidatures
+              pour les étudiants et les entreprises.
+           </p>
+              <div class="d-flex">
+              <a href="{% url 'offres_stage' %}" class="btn-get-started">
+                  Voir les offres
+              </a>
+          </div>
+          </div>
+          <div class="col-lg-6 order-1 order-lg-2 hero-img" data-aos="zoom-out" data-aos-delay="200">
+           <img src="{% static 'assets/img/hero-img.png' %}" class="img-fluid">
+          </div>
+        </div>
+      </div>
+
+    </section><!-- /Hero Section -->
+
+    <!-- Clients Section -->
+    <section id="clients" class="clients section light-background">
+
+      <div class="container" data-aos="zoom-in">
+
+        <div class="swiper init-swiper">
+          <script type="application/json" class="swiper-config">
+            {
+              "loop": true,
+              "speed": 600,
+              "autoplay": {
+                "delay": 5000
+              },
+              "slidesPerView": "auto",
+              "pagination": {
+                "el": ".swiper-pagination",
+                "type": "bullets",
+                "clickable": true
+              },
+              "breakpoints": {
+                "320": {
+                  "slidesPerView": 2,
+                  "spaceBetween": 40
+                },
+                "480": {
+                  "slidesPerView": 3,
+                  "spaceBetween": 60
+                },
+                "640": {
+                  "slidesPerView": 4,
+                  "spaceBetween": 80
+                },
+                "992": {
+                  "slidesPerView": 5,
+                  "spaceBetween": 120
+                },
+                "1200": {
+                  "slidesPerView": 6,
+                  "spaceBetween": 120
+                }
+              }
+            }
+          </script>
+          <div class="swiper-wrapper align-items-center">
+            
+      <div class="swiper-wrapper align-items-center">
+
+          <div class="swiper-slide">
+              <img src="{% static 'assets/img/clients/clients-1.webp' %}" class="img-fluid" alt="Client 1">
+          </div>
+
+          <div class="swiper-slide">
+              <img src="{% static 'assets/img/clients/clients-2.webp' %}" class="img-fluid" alt="Client 2">
+          </div>
+
+          <div class="swiper-slide">
+              <img src="{% static 'assets/img/clients/clients-3.webp' %}" class="img-fluid" alt="Client 3">
+          </div>
+
+          <div class="swiper-slide">
+              <img src="{% static 'assets/img/clients/clients-4.webp' %}" class="img-fluid" alt="Client 4">
+          </div>
+
+          <div class="swiper-slide">
+              <img src="{% static 'assets/img/clients/clients-5.webp' %}" class="img-fluid" alt="Client 5">
+          </div>
+
+          <div class="swiper-slide">
+              <img src="{% static 'assets/img/clients/clients-6.webp' %}" class="img-fluid" alt="Client 6">
+          </div>
+
+          <div class="swiper-slide">
+              <img src="{% static 'assets/img/clients/clients-7.webp' %}" class="img-fluid" alt="Client 7">
+          </div>
+
+          <div class="swiper-slide">
+              <img src="{% static 'assets/img/clients/clients-8.webp' %}" class="img-fluid" alt="Client 8">
+          </div>
+
+      </div>
+
+          </div>
+        </div>
+
+      </div>
+
+    </section><!-- /Clients Section -->
+
+   
+<!-- Section À propos -->
+<section id="about" class="about section">
+
+    <div class="container section-title" data-aos="fade-up">
+        <h2>À propos de notre plateforme</h2>
+        <p>Une passerelle entre les étudiants et le monde professionnel</p>
+    </div>
+
+    <div class="container">
+        <div class="row gy-4">
+
+            <div class="col-lg-6 content" data-aos="fade-up" data-aos-delay="100">
+
+                <h3>Construisons ensemble votre avenir professionnel</h3>
+
+                <p>
+                    Notre plateforme de stages est conçue pour faciliter
+                    la rencontre entre les étudiants à la recherche
+                    d'une expérience professionnelle et les entreprises
+                    qui souhaitent accueillir de nouveaux talents.
+                </p>
+
+                <ul>
+                    <li>
+                        <i class="bi bi-check2-circle"></i>
+                        <span>Consultez facilement les offres de stage disponibles.</span>
+                    </li>
+
+                    <li>
+                        <i class="bi bi-check2-circle"></i>
+                        <span>Postulez directement auprès des entreprises.</span>
+                    </li>
+
+                    <li>
+                        <i class="bi bi-check2-circle"></i>
+                        <span>Suivez l'évolution de vos candidatures.</span>
+                    </li>
+                </ul>
+
+            </div>
+
+            <div class="col-lg-6" data-aos="fade-up" data-aos-delay="200">
+
+                <h3>Une solution pour les entreprises</h3>
+
+                <p>
+                    Les entreprises peuvent publier leurs offres de stage,
+                    recevoir les candidatures des étudiants et gérer
+                    facilement les demandes depuis leur espace personnel.
+                </p>
+
+                <p>
+                    Notre objectif est de simplifier la recherche de stages,
+                    de favoriser les opportunités professionnelles et
+                    d'accompagner les étudiants dans leur parcours.
+                </p>
+
+                <a href="{% url 'offres_stage' %}" class="read-more">
+                    <span>Découvrir les offres</span>
+                    <i class="bi bi-arrow-right"></i>
+                </a>
+
+            </div>
+
+        </div>
+    </div>
+
+</section>
+<!-- Fin section À propos -->
+
+
+<!-- Pourquoi choisir notre plateforme -->
+<section id="why-us" class="section why-us light-background">
+
+    <div class="container-fluid">
+        <div class="row gy-4">
+
+            <div class="col-lg-7 d-flex flex-column justify-content-center order-2 order-lg-1">
+
+                <div class="content px-xl-5" data-aos="fade-up">
+                    <h3>
+                        <span>Pourquoi choisir </span>
+                        <strong>notre plateforme de stages ?</strong>
+                    </h3>
+
+                    <p>
+                        Une solution simple et efficace pour rapprocher
+                        les étudiants et les entreprises.
+                    </p>
+                </div>
+
+                <div class="faq-container px-xl-5" data-aos="fade-up">
+
+                    <div class="faq-item faq-active">
+                        <h3><span>01</span> Comment trouver un stage ?</h3>
+                        <div class="faq-content">
+                            <p>
+                                Consultez les offres disponibles, choisissez
+                                le stage qui correspond à votre formation
+                                et envoyez votre candidature directement
+                                depuis votre espace étudiant.
+                            </p>
+                        </div>
+                        <i class="faq-toggle bi bi-chevron-right"></i>
+                    </div>
+
+                    <div class="faq-item">
+                        <h3><span>02</span> Comment les entreprises recrutent-elles ?</h3>
+                        <div class="faq-content">
+                            <p>
+                                Les entreprises peuvent publier leurs offres,
+                                recevoir les candidatures et consulter
+                                les profils des étudiants depuis leur espace.
+                            </p>
+                        </div>
+                        <i class="faq-toggle bi bi-chevron-right"></i>
+                    </div>
+
+                    <div class="faq-item">
+                        <h3><span>03</span> Comment suivre une candidature ?</h3>
+                        <div class="faq-content">
+                            <p>
+                                Chaque étudiant peut consulter ses candidatures
+                                et connaître leur statut : en attente,
+                                acceptée ou refusée.
+                            </p>
+                        </div>
+                        <i class="faq-toggle bi bi-chevron-right"></i>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="col-lg-5 order-1 order-lg-2 why-us-img">
+                <img src="{% static 'assets/img/why-us.png' %}"
+                     class="img-fluid"
+                     alt="Accompagnement des étudiants et entreprises">
+            </div>
+
+        </div>
+    </div>
+
+</section>
+<!-- Fin Pourquoi choisir notre plateforme -->
+
+
+    
+<!-- Engagements Section -->
+<section id="skills" class="skills section">
+
+  <div class="container" data-aos="fade-up" data-aos-delay="100">
+
+    <div class="row">
+
+      <div class="col-lg-6 d-flex align-items-center">
+        <img src="{% static 'assets/img/illustration/illustration-10.webp' %}" class="img-fluid" alt="Plateforme de gestion des stages">
+      </div>
+
+      <div class="col-lg-6 pt-4 pt-lg-0 content">
+
+        <h3>Nos engagements pour faciliter votre recherche de stage</h3>
+
+        <p class="fst-italic">
+          Notre plateforme met en relation les étudiants et les entreprises afin de simplifier la recherche, la publication et le suivi des offres de stage.
+        </p>
+
+        <div class="skills-content skills-animation">
+
+          <div class="progress">
+            <span class="skill"><span>Accès aux offres de stage</span> <i class="val">100%</i></span>
+            <div class="progress-bar-wrap">
+              <div class="progress-bar" role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100"></div>
+            </div>
+          </div>
+
+          <div class="progress">
+            <span class="skill"><span>Candidature en ligne</span> <i class="val">100%</i></span>
+            <div class="progress-bar-wrap">
+              <div class="progress-bar" role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100"></div>
+            </div>
+          </div>
+
+          <div class="progress">
+            <span class="skill"><span>Suivi des candidatures</span> <i class="val">100%</i></span>
+            <div class="progress-bar-wrap">
+              <div class="progress-bar" role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100"></div>
+            </div>
+          </div>
+
+          <div class="progress">
+            <span class="skill"><span>Gestion des offres par les entreprises</span> <i class="val">100%</i></span>
+            <div class="progress-bar-wrap">
+              <div class="progress-bar" role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100"></div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+</section><!-- /Engagements Section -->
+
+
+   
+<!-- Services Section -->
+<section id="services" class="services section light-background">
+
+    <div class="container section-title" data-aos="fade-up">
+        <h2>Nos services</h2>
+        <p>Découvrez les outils disponibles sur notre plateforme de stages.</p>
+    </div>
+
+    <div class="container">
+        <div class="row gy-4">
+
+            <!-- Service 1 -->
+            <div class="col-xl-3 col-md-6 d-flex" data-aos="fade-up">
+                <div class="service-item position-relative">
+                    <div class="icon">
+                        <i class="bi bi-search icon"></i>
+                    </div>
+                    <h4>
+                        <a href="{% url 'offres_stage' %}" class="stretched-link">
+                            Recherche de stages
+                        </a>
+                    </h4>
+                    <p>
+                        Découvrez les offres de stage et trouvez
+                        une opportunité adaptée à votre formation.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Service 2 -->
+            <div class="col-xl-3 col-md-6 d-flex" data-aos="fade-up" data-aos-delay="100">
+                <div class="service-item position-relative">
+                    <div class="icon">
+                        <i class="bi bi-file-earmark-text icon"></i>
+                    </div>
+                    <h4>
+                        <a href="{% url 'offres_stage' %}" class="stretched-link">
+                            Candidature en ligne
+                        </a>
+                    </h4>
+                    <p>
+                        Postulez facilement aux offres de stage
+                        et suivez vos demandes.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Service 3 -->
+            <div class="col-xl-3 col-md-6 d-flex" data-aos="fade-up" data-aos-delay="200">
+                <div class="service-item position-relative">
+                    <div class="icon">
+                        <i class="bi bi-building icon"></i>
+                    </div>
+                    <h4>
+                        <a href="{% url 'publier_offre' %}" class="stretched-link">
+                            Publication des offres
+                        </a>
+                    </h4>
+                    <p>
+                        Permettez aux entreprises de publier
+                        leurs offres et de recruter des stagiaires.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Service 4 -->
+            <div class="col-xl-3 col-md-6 d-flex" data-aos="fade-up" data-aos-delay="300">
+                <div class="service-item position-relative">
+                    <div class="icon">
+                        <i class="bi bi-clipboard-check icon"></i>
+                    </div>
+                    <h4>
+                        <a href="{% url 'mes_candidatures' %}" class="stretched-link">
+                            Suivi des candidatures
+                        </a>
+                    </h4>
+                    <p>
+                        Consultez le statut de vos candidatures
+                        depuis votre espace personnel.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</section>
+<!-- End Services Section -->
+
+<!-- Work Process Section -->
+<section id="work-process" class="work-process section">
+
+    <div class="container section-title" data-aos="fade-up">
+        <h2>Comment fonctionne notre plateforme ?</h2>
+        <p>Trois étapes simples pour accéder aux opportunités de stage.</p>
+    </div>
+
+    <div class="container" data-aos="fade-up" data-aos-delay="100">
+
+        <div class="row gy-5">
+
+            <!-- Etape 1 -->
+            <div class="col-lg-4" data-aos="fade-up" data-aos-delay="200">
+                <div class="steps-item">
+
+                    <div class="steps-image">
+                        <img src="{% static 'assets/img/steps/steps-1.webp' %}"
+                             alt="Création de compte"
+                             class="img-fluid" loading="lazy">
+                    </div>
+
+                    <div class="steps-content">
+                        <div class="steps-number">01</div>
+
+                        <h3>Créer un compte</h3>
+
+                        <p>
+                            Inscrivez-vous sur notre plateforme en tant
+                            qu'étudiant ou entreprise pour accéder
+                            à votre espace personnel.
+                        </p>
+
+                        <div class="steps-features">
+                            <div class="feature-item">
+                                <i class="bi bi-check-circle"></i>
+                                <span>Inscription simple</span>
+                            </div>
+                            <div class="feature-item">
+                                <i class="bi bi-check-circle"></i>
+                                <span>Profil personnel</span>
+                            </div>
+                            <div class="feature-item">
+                                <i class="bi bi-check-circle"></i>
+                                <span>Accès sécurisé</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Etape 2 -->
+            <div class="col-lg-4" data-aos="fade-up" data-aos-delay="300">
+                <div class="steps-item">
+
+                    <div class="steps-image">
+                        <img src="{% static 'assets/img/steps/steps-2.webp' %}"
+                             alt="Recherche de stage"
+                             class="img-fluid" loading="lazy">
+                    </div>
+
+                    <div class="steps-content">
+                        <div class="steps-number">02</div>
+
+                        <h3>Rechercher et postuler</h3>
+
+                        <p>
+                            Consultez les offres de stage disponibles,
+                            choisissez celle qui vous intéresse et
+                            envoyez votre candidature.
+                        </p>
+
+                        <div class="steps-features">
+                            <div class="feature-item">
+                                <i class="bi bi-check-circle"></i>
+                                <span>Offres de stage</span>
+                            </div>
+                            <div class="feature-item">
+                                <i class="bi bi-check-circle"></i>
+                                <span>Candidature en ligne</span>
+                            </div>
+                            <div class="feature-item">
+                                <i class="bi bi-check-circle"></i>
+                                <span>Suivi des demandes</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Etape 3 -->
+            <div class="col-lg-4" data-aos="fade-up" data-aos-delay="400">
+                <div class="steps-item">
+
+                    <div class="steps-image">
+                        <img src="{% static 'assets/img/steps/steps-3.webp' %}"
+                             alt="Gestion des candidatures"
+                             class="img-fluid" loading="lazy">
+                    </div>
+
+                    <div class="steps-content">
+                        <div class="steps-number">03</div>
+
+                        <h3>Gérer les candidatures</h3>
+
+                        <p>
+                            Les entreprises consultent les candidatures
+                            reçues et peuvent accepter ou refuser
+                            les demandes des étudiants.
+                        </p>
+
+                        <div class="steps-features">
+                            <div class="feature-item">
+                                <i class="bi bi-check-circle"></i>
+                                <span>Consultation des profils</span>
+                            </div>
+                            <div class="feature-item">
+                                <i class="bi bi-check-circle"></i>
+                                <span>Acceptation des demandes</span>
+                            </div>
+                            <div class="feature-item">
+                                <i class="bi bi-check-circle"></i>
+                                <span>Gestion des réponses</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</section>
+<!-- Fin Work Process Section -->
+
+
+
+    <!-- Team Section -->
+    
+<!-- Team Section -->
+<section id="team" class="team section">
+
+  <!-- Section Title -->
+  <div class="container section-title" data-aos="fade-up">
+    <h2>Notre équipe</h2>
+    <p>Découvrez les membres de notre équipe qui ont participé à la conception et à la réalisation de la plateforme de gestion des stages.</p>
+  </div>
+
+  <div class="container">
+    <div class="row gy-4">
+
+      <!-- Bara Ndiaye -->
+      <div class="col-lg-6" data-aos="fade-up" data-aos-delay="100">
+        <div class="team-member d-flex align-items-start">
+          <div class="pic">
+            <img src="{% static 'assets/img/photos_equipe_plateforme_stages/team/bara-ndiaye.jpeg' %}"
+            class="img-fluid" alt="Bara Ndiaye">
+          </div>
+          <div class="member-info">
+            <h4>Bara Ndiaye</h4>
+            <span>Développement de la plateforme</span>
+            <p>Participation à la conception et au développement de la plateforme de gestion des stages.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sokhna Niang -->
+      <div class="col-lg-6" data-aos="fade-up" data-aos-delay="200">
+        <div class="team-member d-flex align-items-start">
+          <div class="pic"><img src="{% static 'assets/img/photos_equipe_plateforme_stages/team/sokhna-niang.png' %}"
+            class="img-fluid" alt="Sokhna Niang">
+          </div>
+          <div class="member-info">
+            <h4>Sokhna Niang</h4>
+            <span>Membre de l'équipe</span>
+            <p>Participation à la réalisation et à l'amélioration du projet.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Khadija Ndour -->
+      <div class="col-lg-6" data-aos="fade-up" data-aos-delay="300">
+        <div class="team-member d-flex align-items-start">
+          <div class="pic">
+         <img src="{% static 'assets/img/photos_equipe_plateforme_stages/team/khadija-ndour.jpeg' %}"
+            class="img-fluid" alt="Khadija Ndour">
+          </div>
+          <div class="member-info">
+            <h4>Khadija Ndour</h4>
+            <span>Membre de l'équipe</span>
+            <p>Participation à la conception et à la structuration de la plateforme.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Fatou Diop -->
+      <div class="col-lg-6" data-aos="fade-up" data-aos-delay="400">
+        <div class="team-member d-flex align-items-start">
+          <div class="pic">
+           <img src="{% static 'assets/img/photos_equipe_plateforme_stages/team/fatou-diop.jpeg' %}"
+            class="img-fluid" alt="Fatou Diop">
+          </div>
+          <div class="member-info">
+            <h4>Fatou Diop</h4>
+            <span>Membre de l'équipe</span>
+            <p>Participation à la réalisation et à la valorisation du projet.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</section><!-- /Team Section -->
+
+   
+<!-- Faq 2 Section -->
+<section id="faq-2" class="faq-2 section light-background">
+
+  <!-- Section Title -->
+  <div class="container section-title" data-aos="fade-up">
+    <h2>Questions fréquemment posées</h2>
+    <p>Retrouvez les réponses aux questions les plus fréquentes concernant notre plateforme de gestion des stages.</p>
+  </div>
+
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-10">
+
+        <div class="faq-container">
+
+          <div class="faq-item faq-active" data-aos="fade-up" data-aos-delay="200">
+            <i class="faq-icon bi bi-question-circle"></i>
+            <h3>Comment un étudiant peut-il créer un compte ?</h3>
+            <div class="faq-content">
+              <p>L'étudiant doit accéder à la page d'inscription, remplir les informations demandées et créer son compte pour accéder aux fonctionnalités de la plateforme.</p>
+            </div>
+            <i class="faq-toggle bi bi-chevron-right"></i>
+          </div>
+
+          <div class="faq-item" data-aos="fade-up" data-aos-delay="300">
+            <i class="faq-icon bi bi-question-circle"></i>
+            <h3>Comment rechercher une offre de stage ?</h3>
+            <div class="faq-content">
+              <p>L'étudiant peut consulter la rubrique « Offres de stage » pour découvrir les opportunités publiées par les entreprises.</p>
+            </div>
+            <i class="faq-toggle bi bi-chevron-right"></i>
+          </div>
+
+          <div class="faq-item" data-aos="fade-up" data-aos-delay="400">
+            <i class="faq-icon bi bi-question-circle"></i>
+            <h3>Comment postuler à une offre de stage ?</h3>
+            <div class="faq-content">
+              <p>Après avoir trouvé une offre qui l'intéresse, l'étudiant peut cliquer sur le bouton « Postuler » pour envoyer sa candidature depuis la plateforme.</p>
+            </div>
+            <i class="faq-toggle bi bi-chevron-right"></i>
+          </div>
+
+          <div class="faq-item" data-aos="fade-up" data-aos-delay="500">
+            <i class="faq-icon bi bi-question-circle"></i>
+            <h3>Comment une entreprise peut-elle publier une offre ?</h3>
+            <div class="faq-content">
+              <p>L'entreprise doit se connecter à son espace entreprise, puis utiliser la fonctionnalité « Publier une nouvelle offre » pour renseigner les informations du stage.</p>
+            </div>
+            <i class="faq-toggle bi bi-chevron-right"></i>
+          </div>
+
+          <div class="faq-item" data-aos="fade-up" data-aos-delay="600">
+            <i class="faq-icon bi bi-question-circle"></i>
+            <h3>Comment suivre l'évolution de ma candidature ?</h3>
+            <div class="faq-content">
+              <p>L'étudiant peut consulter la rubrique « Mes candidatures » pour vérifier le statut de ses demandes : en attente, acceptée ou refusée.</p>
+            </div>
+            <i class="faq-toggle bi bi-chevron-right"></i>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+</section><!-- /Faq 2 Section -->
+
+
+    
+
+<!-- Conseils et actualités Section -->
+<section id="recent-blog-postst" class="recent-blog-postst section light-background">
+
+  <div class="container section-title" data-aos="fade-up">
+    <h2>Conseils pour réussir son stage</h2>
+    <p>Découvrez nos conseils pour trouver un stage, préparer votre candidature et réussir votre expérience professionnelle.</p>
+  </div>
+
+  <div class="container">
+    <div class="row gy-5">
+
+      <!-- Conseil 1 -->
+      <div class="col-xl-4 col-md-6">
+        <div class="post-item position-relative h-100">
+
+          <div class="post-img position-relative overflow-hidden">
+            <img src="{% static 'assets/img/blog/blog-post-1.webp' %}" class="img-fluid" alt="Recherche de stage">
+          </div>
+
+          <div class="post-content d-flex flex-column">
+            <h3 class="post-title">Comment réussir sa recherche de stage ?</h3>
+            <p>
+              Consultez régulièrement les offres disponibles sur notre plateforme.
+              Choisissez celles qui correspondent à votre formation et à vos compétences.
+            </p>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Conseil 2 -->
+      <div class="col-xl-4 col-md-6">
+        <div class="post-item position-relative h-100">
+
+          <div class="post-img position-relative overflow-hidden">
+            <img src="{% static 'assets/img/blog/blog-post-2.webp' %}" class="img-fluid" alt="Candidature de stage">
+          </div>
+
+          <div class="post-content d-flex flex-column">
+            <h3 class="post-title">Comment rédiger une bonne candidature ?</h3>
+            <p>
+              Préparez un CV clair et bien organisé.
+              Rédigez une lettre de motivation personnalisée pour montrer votre intérêt à l'entreprise.
+            </p>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Conseil 3 -->
+      <div class="col-xl-4 col-md-6">
+        <div class="post-item position-relative h-100">
+
+          <div class="post-img position-relative overflow-hidden">
+            <img src="{% static 'assets/img/blog/blog-post-3.webp' %}" class="img-fluid" alt="Entretien de stage">
+          </div>
+
+          <div class="post-content d-flex flex-column">
+            <h3 class="post-title">Comment réussir son entretien de stage ?</h3>
+            <p>
+              Préparez-vous à présenter votre parcours et vos objectifs.
+              Soyez ponctuel, poli et montrez votre motivation pendant l'entretien.
+            </p>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</section>
+<!-- /Conseils et actualités Section -->
+
+<!-- Contact Section -->
+<section id="contact" class="contact section">
+
+  <div class="container section-title" data-aos="fade-up">
+    <h2>Contactez-nous</h2>
+    <p>Vous avez une question ou besoin d'informations ? Notre équipe est à votre écoute.</p>
+  </div>
+
+  <div class="container" data-aos="fade-up" data-aos-delay="100">
+
+    <div class="row gy-4">
+
+      <div class="col-lg-5">
+
+        <div class="info-wrap">
+
+          <div class="info-item d-flex" data-aos="fade-up" data-aos-delay="200">
+            <i class="bi bi-geo-alt flex-shrink-0"></i>
+            <div>
+              <h3>Adresse</h3>
+              <p>Dakar, Sénégal</p>
+            </div>
+          </div>
+
+          <div class="info-item d-flex" data-aos="fade-up" data-aos-delay="300">
+            <i class="bi bi-telephone flex-shrink-0"></i>
+            <div>
+              <h3>Téléphone</h3>
+              <p><a href="tel:+221778860311">77 886 03 11</a></p>
+            </div>
+          </div>
+
+          <div class="info-item d-flex" data-aos="fade-up" data-aos-delay="400">
+            <i class="bi bi-envelope flex-shrink-0"></i>
+            <div>
+              <h3>Email</h3>
+              <p><a href="mailto:ndiayebara947@gmail.com">ndiayebara947@gmail.com</a></p>
+            </div>
+          </div>
+
+          <iframe
+            src="https://www.google.com/maps?q=Dakar%2C%20Senegal&output=embed"
+            style="border:0; width:100%; height:270px;"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+
+        </div>
+      </div>
+
+      <div class="col-lg-7">
+
+       <form action="{% url 'contact' %}" method="post" class="contact-form" data-aos="fade-up" data-aos-delay="200">
+          {% csrf_token %}
+
+          <div class="row gy-4">
+
+            <div class="col-md-6">
+              <label for="name-field" class="pb-2">Votre nom</label>
+              <input type="text" name="name" id="name-field" class="form-control" required>
+            </div>
+
+            <div class="col-md-6">
+              <label for="email-field" class="pb-2">Votre email</label>
+              <input type="email" class="form-control" name="email" id="email-field" required>
+            </div>
+
+            <div class="col-md-12">
+              <label for="subject-field" class="pb-2">Sujet</label>
+              <input type="text" class="form-control" name="subject" id="subject-field" required>
+            </div>
+
+            <div class="col-md-12">
+              <label for="message-field" class="pb-2">Votre message</label>
+              <textarea class="form-control" name="message" rows="10" id="message-field" required></textarea>
+            </div>
+
+            <div class="col-md-12 text-center">
+              {% if messages %}
+                {% for message in messages %}
+                  <div class="alert alert-success">{{ message }}</div>
+                {% endfor %}
+              {% endif %}
+
+              <button type="submit">Envoyer le message</button>
+            </div>
+
+          </div>
+        </form>
+
+      </div>
+
+    </div>
+  </div>
+
+</section><!-- /Contact Section -->
+
+
+  </main>
+
+ 
+    <footer id="footer" class="footer">
+
+      <div class="container footer-top">
+        <div class="row gy-4">
+
+          <!-- Informations de la plateforme -->
+          <div class="col-lg-4 col-md-6 footer-about">
+            <a href="{% url 'accueil' %}" class="d-flex align-items-center">
+              <span class="sitename">Gestion des Stages</span>
+            </a>
+
+            <div class="footer-contact pt-3">
+              <p>Dakar, Sénégal</p>
+              <p class="mt-3">
+                <strong>Téléphone :</strong>
+                <span>77 886 03 11</span>
+              </p>
+              <p>
+                <strong>Email :</strong>
+                <span>ndiayebara947@gmail.com</span>
+              </p>
+            </div>
+          </div>
+
+          <!-- Liens utiles -->
+            <div class="col-lg-2 col-md-3 footer-links">
+              <h4>Liens utiles</h4>
+              <ul>
+                <li><i class="bi bi-chevron-right"></i>
+                  <a href="{% url 'accueil' %}">Accueil</a>
+                </li>
+                <li><i class="bi bi-chevron-right"></i>
+                  <a href="#about">À propos</a>
+                </li>
+                <li><i class="bi bi-chevron-right"></i>
+                  <a href="#contact">Contact</a>
+                </li>
+                  <li><i class="bi bi-chevron-right"></i>
+                    <a href="{% url 'inscription' %}">Inscription</a>
+                  <a href="{% url 'inscription_entreprise' %}">
+                    Inscription entreprise
+                  </a>
+                <a href="{% url 'inscription_entreprise' %}">
+                     Inscription entreprise
+                </a>
+              </ul>
+            </div>
+
+          <!-- Nos services -->
+          <div class="col-lg-2 col-md-3 footer-links">
+            <h4>Nos services</h4>
+            <ul>
+              <li><i class="bi bi-chevron-right"></i>
+                <a href="{% url 'offres_stage' %}">Offres de stage</a>
+              </li>
+              <li><i class="bi bi-chevron-right"></i>
+                <a href="{% url 'mes_candidatures' %}">Mes candidatures</a>
+              </li>
+              <li><i class="bi bi-chevron-right"></i>
+                <a href="{% url 'publier_offre' %}">Publier une offre</a>
+              </li>
+              <li><i class="bi bi-chevron-right"></i>
+                <a href="{% url 'connexion' %}">Connexion</a>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Présentation -->
+          <div class="col-lg-4 col-md-12">
+            <h4>Gestion des Stages</h4>
+            <p>
+              Notre plateforme facilite la mise en relation entre les étudiants
+              et les entreprises pour simplifier la recherche et la gestion des stages.
+            </p>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Copyright -->
+      <div class="container copyright text-center mt-4">
+        <p>
+          © <span>Copyright</span>
+          <strong class="px-1 sitename">Gestion des Stages</strong>
+          <span>Tous droits réservés</span>
+        </p>
+        <div class="credits">
+          Plateforme de gestion des stages
+        </div>
+      </div>
+
+    </footer>
+
+  <!-- Scroll Top -->
+  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+
+  <!-- Preloader -->
+  <div id="preloader"></div>
+
+  <!-- Vendor JS Files -->
+
+<!-- Vendor JS Files -->
+<script src="{% static 'assets/vendor/bootstrap/js/bootstrap.bundle.min.js' %}"></script>
+<script src="{% static 'assets/vendor/php-email-form/validate.js' %}"></script>
+<script src="{% static 'assets/vendor/aos/aos.js' %}"></script>
+<script src="{% static 'assets/vendor/glightbox/js/glightbox.min.js' %}"></script>
+<script src="{% static 'assets/vendor/swiper/swiper-bundle.min.js' %}"></script>
+<script src="{% static 'assets/vendor/waypoints/noframework.waypoints.js' %}"></script>
+<script src="{% static 'assets/vendor/imagesloaded/imagesloaded.pkgd.min.js' %}"></script>
+<script src="{% static 'assets/vendor/isotope-layout/isotope.pkgd.min.js' %}"></script>
+
+<!-- Main JS File -->
+<script src="{% static 'assets/js/main.js' %}"></script>
+
+</body>
+
+</html>

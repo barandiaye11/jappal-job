@@ -1,0 +1,111 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mes notifications</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f5fc;
+            color: #26345c;
+            padding: 30px 15px;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 30px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+        }
+
+        h1 {
+            color: #123b91;
+            margin-bottom: 10px;
+        }
+
+        .notification {
+            padding: 20px;
+            margin-top: 18px;
+            background: #f5f8ff;
+            border-left: 5px solid #087ee5;
+            border-radius: 8px;
+        }
+
+        .non-lue {
+            background: #e8f1ff;
+            border-left-color: #16a36a;
+        }
+
+        .date {
+            color: #64748b;
+            font-size: 13px;
+            margin-top: 10px;
+        }
+
+        .bouton {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 12px 20px;
+            background: #087ee5;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Mes notifications</h1>
+
+    <p>Notifications non lues : {{ nombre_non_lues }}</p>
+
+    {% for notification in notifications %}
+
+        <div class="notification {% if not notification.lu %}non-lue{% endif %}">
+
+            <strong>{{ notification.message }}</strong>
+
+            <p class="date">
+                {{ notification.date_creation|date:"d/m/Y à H:i" }}
+            </p>
+
+         
+            {% if not notification.lu %}
+                <p><strong>Nouvelle notification</strong></p>
+
+                <form method="POST"
+                    action="{% url 'marquer_notification_lue' notification.id %}">
+                    {% csrf_token %}
+
+                    <button type="submit" class="bouton">
+                        Marquer comme lu
+                    </button>
+                </form>
+            {% else %}
+                <p><strong>Notification déjà lue</strong></p>
+            {% endif %}
+
+
+        </div>
+
+    {% empty %}
+
+        <p>Vous n'avez aucune notification pour le moment.</p>
+
+    {% endfor %}
+
+    <a href="{% url 'tableau_de_bord' %}" class="bouton">
+        Retour au tableau de bord
+    </a>
+
+</div>
+
+</body>
+</html>

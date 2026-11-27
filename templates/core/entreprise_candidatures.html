@@ -1,0 +1,617 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Espace entreprise - Plateforme Stages</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f3f6fc;
+            color: #263449;
+        }
+
+        header {
+            background: linear-gradient(120deg, #101c65, #087ee5);
+            color: white;
+            padding: 25px 7%;
+        }
+
+        .header-content {
+            max-width: 1250px;
+            margin: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        header h1 {
+            font-size: 27px;
+        }
+
+        header p {
+            margin-top: 8px;
+            opacity: .9;
+        }
+
+        .header-links {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .header-links a {
+            color: white;
+            text-decoration: none;
+            padding: 10px 15px;
+            border: 1px solid rgba(255,255,255,.5);
+            border-radius: 8px;
+        }
+
+        .header-links a:hover {
+            background: white;
+            color: #0759bd;
+        }
+
+        .container {
+            max-width: 1250px;
+            margin: 35px auto;
+            padding: 0 20px;
+        }
+
+        .welcome {
+            background: white;
+            padding: 28px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,.05);
+            margin-bottom: 28px;
+        }
+
+        .welcome h2 {
+            color: #123c69;
+            margin-bottom: 10px;
+        }
+
+        .welcome p {
+            color: #64748b;
+            line-height: 1.6;
+        }
+
+        .publier-btn {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 13px 20px;
+            background: #087ee5;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+
+        .publier-btn:hover {
+            background: #101c65;
+        }
+
+        .section-title {
+            color: #123c69;
+            margin: 30px 0 18px;
+            font-size: 23px;
+        }
+
+        .statistiques {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 18px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 24px;
+            border-radius: 13px;
+            box-shadow: 0 4px 15px rgba(0,0,0,.05);
+            border-left: 5px solid;
+        }
+
+        .stat-card h2 {
+            font-size: 32px;
+            margin-bottom: 9px;
+        }
+
+        .stat-card p {
+            color: #64748b;
+        }
+
+        .bleu {
+            border-color: #087ee5;
+            color: #087ee5;
+        }
+
+        .orange {
+            border-color: #e6a23c;
+            color: #bd7a0a;
+        }
+
+        .vert {
+            border-color: #16a36a;
+            color: #16a36a;
+        }
+
+        .rouge {
+            border-color: #dc3545;
+            color: #dc3545;
+        }
+
+        .messages {
+            margin: 25px 0;
+        }
+
+        .message {
+            background: #e4f7ec;
+            color: #16834d;
+            padding: 14px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+        }
+
+        .table-box {
+            background: white;
+            padding: 22px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,.05);
+        }
+
+        .table-container {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            min-width: 850px;
+            border-collapse: collapse;
+        }
+
+        th {
+            background: #123c69;
+            color: white;
+            padding: 16px 12px;
+            text-align: left;
+        }
+
+        td {
+            padding: 16px 12px;
+            border-bottom: 1px solid #e5eaf0;
+            vertical-align: middle;
+        }
+
+        tbody tr:hover {
+            background: #f5f9ff;
+        }
+
+        .nom-etudiant {
+            font-weight: bold;
+            color: #123c69;
+        }
+
+        .statut {
+            display: inline-block;
+            padding: 8px 12px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 12px;
+        }
+
+        .attente {
+            background: #fff2cc;
+            color: #946200;
+        }
+
+        .acceptee {
+            background: #d1fae5;
+            color: #047857;
+        }
+
+        .refusee {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+
+        .actions {
+            display: flex;
+            gap: 7px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 10px 13px;
+            border: none;
+            border-radius: 7px;
+            text-decoration: none;
+            color: white;
+            font-size: 12px;
+            font-weight: bold;
+            cursor: pointer;
+            text-align: center;
+        }
+
+        .profil {
+            background: #087ee5;
+        }
+
+        .cv {
+            background: #64748b;
+        }
+
+        .accepter {
+            background: #16a36a;
+        }
+
+        .refuser {
+            background: #dc3545;
+        }
+
+        .btn:hover {
+            opacity: .85;
+        }
+
+        .decision-form {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .vide {
+            text-align: center;
+            padding: 45px 20px;
+            color: #64748b;
+        }
+
+        .vide h3 {
+            color: #123c69;
+            margin-bottom: 10px;
+        }
+
+        .retour {
+            display: inline-block;
+            margin-top: 25px;
+            background: #123c69;
+            color: white;
+            text-decoration: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: #64748b;
+        }
+
+            @media(max-width: 650px) {
+                header {
+                    padding: 22px;
+                }
+
+                .header-content {
+                    align-items: flex-start;
+                }
+
+                .container {
+                    padding: 0 12px;
+                }
+
+                .welcome {
+                    padding: 20px;
+                }
+
+                .table-box {
+                    padding: 12px;
+                }
+            }
+
+
+        .offres-section {
+            background: white;
+            padding: 22px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,.05);
+            margin-bottom: 25px;
+        }
+
+        .offre-card {
+            padding: 20px;
+            border: 1px solid #e5eaf0;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+
+        .offre-card h3 {
+            color: #123c69;
+            margin-bottom: 10px;
+        }
+
+        .offre-card p {
+            color: #64748b;
+            margin: 7px 0;
+        }
+
+        .btn-modifier {
+            background: #087ee5;
+        }
+
+        .btn-supprimer {
+            background: #dc3545;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="header-content">
+        <div>
+            <h1>PLATEFORME STAGES</h1>
+            <p>Espace entreprise - Gestion du recrutement</p>
+        </div>
+
+        <div class="header-links">
+            <a href="{% url 'accueil' %}">Accueil</a>
+            <a href="{% url 'publier_offre' %}">Publier une offre</a>
+        </div>
+    </div>
+</header>
+
+<div class="container">
+
+    <section class="welcome">
+        <h2>Bienvenue dans votre espace entreprise !</h2>
+
+        <p>
+            Gérez vos offres de stage, consultez les candidatures
+            et découvrez les profils des étudiants intéressés
+            par votre entreprise.
+        </p>
+
+        <a href="{% url 'publier_offre' %}" class="publier-btn">
+            + Publier une nouvelle offre
+        </a>
+    </section>
+
+    {% if messages %}
+        <div class="messages">
+            {% for message in messages %}
+                <div class="message">{{ message }}</div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    <h2 class="section-title">Vue générale de votre activité</h2>
+
+    <section class="statistiques">
+
+        <div class="stat-card bleu">
+            <h2>{{ nombre_offres }}</h2>
+            <p>Offres publiées</p>
+        </div>
+
+        <div class="stat-card orange">
+            <h2>{{ nombre_candidatures }}</h2>
+            <p>Candidatures reçues</p>
+        </div>
+
+        <div class="stat-card vert">
+            <h2>{{ nombre_acceptees }}</h2>
+            <p>Candidatures acceptées</p>
+        </div>
+
+        <div class="stat-card orange">
+            <h2>{{ nombre_en_attente }}</h2>
+            <p>Candidatures en attente</p>
+        </div>
+
+        <div class="stat-card rouge">
+            <h2>{{ nombre_refusees }}</h2>
+            <p>Candidatures refusées</p>
+        </div>
+
+    </section>
+
+    <h2 class="section-title">Liste des candidatures reçues</h2>
+
+
+<h2 class="section-title">Mes offres publiées</h2>
+
+    <section class="offres-section">
+
+        {% for offre in offres %}
+
+            <div class="offre-card">
+
+                <h3>{{ offre.titre }}</h3>
+
+                <p><strong>Domaine :</strong> {{ offre.domaine }}</p>
+
+                <p><strong>Durée :</strong> {{ offre.duree }}</p>
+
+                <p>
+                    <strong>Date limite :</strong>
+                    {{ offre.date_limite|date:"d/m/Y" }}
+                </p>
+
+                <div class="actions">
+
+                    <a href="{% url 'modifier_offre' offre.id %}"
+                    class="btn btn-modifier">
+                        Modifier
+                    </a>
+
+                    <form method="POST"
+                        action="{% url 'supprimer_offre' offre.id %}"
+                        onsubmit="return confirm('Voulez-vous vraiment supprimer cette offre ?');">
+
+                        {% csrf_token %}
+
+                        <button type="submit" class="btn btn-supprimer">
+                            Supprimer
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        {% empty %}
+
+            <p>Aucune offre publiée pour le moment.</p>
+
+        {% endfor %}
+
+    </section>
+
+
+    <section class="table-box">
+
+        <div class="table-container">
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Étudiant</th>
+                        <th>Formation</th>
+                        <th>Offre de stage</th>
+                        <th>Date</th>
+                        <th>Statut</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for candidature in candidatures %}
+
+                    <tr>
+
+                        <td>
+                            <span class="nom-etudiant">
+                                {{ candidature.etudiant.utilisateur.username }}
+                            </span>
+                        </td>
+
+                        <td>
+                            {{ candidature.etudiant.formation }}
+                        </td>
+
+                        <td>
+                            {{ candidature.offre.titre }}
+                        </td>
+
+                        <td>
+                            {{ candidature.date_candidature|date:"d/m/Y" }}
+                        </td>
+
+                        <td>
+                            {% if candidature.statut == "En attente" %}
+                                <span class="statut attente">En attente</span>
+
+                            {% elif candidature.statut == "Acceptée" %}
+                                <span class="statut acceptee">Acceptée</span>
+
+                            {% elif candidature.statut == "Refusée" %}
+                                <span class="statut refusee">Refusée</span>
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            <div class="actions">
+
+                                <a href="{% url 'profil_etudiant' candidature.etudiant.id %}"
+                                   class="btn profil">
+                                    Voir le profil
+                                </a>
+
+                                {% if candidature.etudiant.cv %}
+                                    <a href="{{ candidature.etudiant.cv.url }}"
+                                       class="btn cv"
+                                       target="_blank">
+                                        Voir le CV
+                                    </a>
+                                {% endif %}
+
+                                {% if candidature.statut == "En attente" %}
+
+                                    <form method="POST" class="decision-form">
+                                        {% csrf_token %}
+
+                                        <input type="hidden"
+                                               name="candidature_id"
+                                               value="{{ candidature.id }}">
+
+                                        <button type="submit"
+                                                class="btn accepter"
+                                                name="statut"
+                                                value="Acceptée">
+                                            Accepter
+                                        </button>
+
+                                        <button type="submit"
+                                                class="btn refuser"
+                                                name="statut"
+                                                value="Refusée">
+                                            Refuser
+                                        </button>
+                                    </form>
+
+                                {% endif %}
+
+                            </div>
+                        </td>
+
+                    </tr>
+
+                    {% empty %}
+
+                    <tr>
+                        <td colspan="6" class="vide">
+                            <h3>Aucune candidature reçue</h3>
+                            <p>
+                                Les candidatures des étudiants apparaîtront ici
+                                lorsqu'ils postuleront à vos offres.
+                            </p>
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+        </div>
+
+    </section>
+
+    <a href="{% url 'accueil' %}" class="retour">
+        Retour à l'accueil
+    </a>
+
+</div>
+
+<footer>
+    © 2026 Plateforme Stages - Tous droits réservés.
+</footer>
+
+</body>
+</html>

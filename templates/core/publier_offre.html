@@ -1,0 +1,131 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Publier une offre de stage</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 30px;
+            font-family: Arial, sans-serif;
+            background: #f3f6fb;
+            color: #263449;
+        }
+
+        .form-container {
+            max-width: 750px;
+            margin: 30px auto;
+            padding: 35px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.07);
+        }
+
+        h1 {
+            color: #123c69;
+            margin-bottom: 10px;
+        }
+
+        .description {
+            color: #68778a;
+            margin-bottom: 30px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 13px;
+            margin-bottom: 20px;
+            border: 1px solid #dce3ec;
+            border-radius: 8px;
+            box-sizing: border-box;
+            font-size: 15px;
+        }
+
+        textarea {
+            min-height: 130px;
+            resize: vertical;
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: #2463b4;
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 8px;
+            background: #123c69;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #2463b4;
+        }
+
+        .retour {
+            display: inline-block;
+            margin-top: 20px;
+            color: #2463b4;
+            text-decoration: none;
+        }
+
+        @media(max-width: 600px) {
+            body { padding: 10px; }
+            .form-container { padding: 20px; }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="form-container">
+
+    <h1>Publier une offre de stage</h1>
+
+    <p class="description">
+        Remplissez les informations ci-dessous pour proposer un stage aux étudiants.
+    </p>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <label>Titre du stage</label>
+        <input type="text" name="titre" placeholder="Ex : Stage en développement web" required>
+
+        <label>Description du stage</label>
+        <textarea name="description" placeholder="Décrivez les missions du stagiaire..." required></textarea>
+
+        <label>Domaine</label>
+        <input type="text" name="domaine" placeholder="Ex : Informatique" required>
+
+        <label>Durée</label>
+        <input type="text" name="duree" placeholder="Ex : 3 mois" required>
+
+        <label>Date limite de candidature</label>
+        <input type="date" name="date_limite" required>
+
+        <button type="submit">Publier mon offre</button>
+    </form>
+
+    <a class="retour" href="{% url 'entreprise_candidatures' %}">
+        ← Retour à l'espace entreprise
+    </a>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,192 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inscription - Plateforme Stages</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #071b55, #0759c7, #1685ed);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 30px 15px;
+        }
+
+        .container {
+            background: white;
+            width: 100%;
+            max-width: 550px;
+            padding: 35px;
+            border-radius: 18px;
+            box-shadow: 0 15px 45px rgba(0,0,0,0.25);
+        }
+
+        h1 {
+            text-align: center;
+            color: #123b91;
+            margin-bottom: 10px;
+            font-size: 27px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #777;
+            margin-bottom: 25px;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 7px;
+            color: #333;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            outline: none;
+            font-size: 14px;
+        }
+
+        input:focus {
+            border-color: #087cf0;
+            box-shadow: 0 0 5px rgba(8,124,240,0.3);
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(90deg, #123b91, #087cf0);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 7px 15px rgba(8,124,240,0.3);
+        }
+
+        .login-link {
+            text-align: center;
+            margin-top: 22px;
+            color: #666;
+            font-size: 14px;
+        }
+
+        .login-link a {
+            color: #087cf0;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .messages {
+            background: #fdecea;
+            color: #c0392b;
+            padding: 12px;
+            border-radius: 7px;
+            margin-bottom: 15px;
+        }
+
+        @media(max-width: 480px) {
+            .container {
+                padding: 25px 20px;
+            }
+
+            h1 {
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>PLATEFORME STAGES</h1>
+    <p class="subtitle">Créez votre compte étudiant</p>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="messages">{{ message }}</div>
+        {% endfor %}
+    {% endif %}
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <div class="form-group">
+            <label>Nom d'utilisateur</label>
+            <input type="text" name="username" placeholder="Votre nom" required>
+        </div>
+
+        <div class="form-group">
+            <label>Email</label>
+            <input type="email" name="email" placeholder="Votre adresse email" required>
+        </div>
+
+        <div class="form-group">
+            <label>Téléphone</label>
+            <input type="text" name="telephone" placeholder="Votre téléphone" required>
+        </div>
+
+        <div class="form-group">
+            <label>Formation</label>
+            <input type="text" name="formation" placeholder="Ex : Informatique" required>
+        </div>
+
+        <div class="form-group">
+            <label>Niveau</label>
+            <input type="text" name="niveau" placeholder="Ex : Licence 3" required>
+        </div>
+
+        <div class="form-group">
+            <label>Adresse</label>
+            <input type="text" name="adresse" placeholder="Votre adresse" required>
+        </div>
+
+        <div class="form-group">
+            <label>Mot de passe</label>
+            <input type="password" name="password" placeholder="Créer un mot de passe" required>
+        </div>
+
+        <div class="form-group">
+            <label>Confirmer le mot de passe</label>
+            <input type="password" name="password2" placeholder="Confirmer le mot de passe" required>
+        </div>
+
+        <button type="submit">Créer mon compte</button>
+    </form>
+
+    <div class="login-link">
+        Déjà inscrit ?
+        <a href="{% url 'connexion' %}">Se connecter</a>
+    </div>
+
+</div>
+
+</body>
+</html>

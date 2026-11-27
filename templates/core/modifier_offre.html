@@ -1,0 +1,212 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Modifier une offre - Plateforme Stages</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            padding: 30px 15px;
+            background: #f3f6fc;
+            color: #263449;
+        }
+
+        header {
+            max-width: 800px;
+            margin: auto;
+            padding: 25px;
+            color: white;
+            background: linear-gradient(120deg, #101c65, #087ee5);
+            border-radius: 12px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 30px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px #00000010;
+        }
+
+        h2 {
+            color: #123c69;
+            margin-bottom: 25px;
+        }
+
+        .champ {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #123c69;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #d5dce8;
+            border-radius: 8px;
+            font-size: 15px;
+        }
+
+        textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: #087ee5;
+        }
+
+        .boutons {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 25px;
+        }
+
+        button, .retour {
+            padding: 13px 20px;
+            border: none;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button {
+            background: #087ee5;
+            color: white;
+        }
+
+        button:hover {
+            background: #101c65;
+        }
+
+        .retour {
+            background: #64748b;
+            color: white;
+        }
+
+        .message {
+            padding: 13px;
+            margin-bottom: 15px;
+            background: #e4f7ec;
+            color: #16834d;
+            border-radius: 8px;
+        }
+
+        @media(max-width: 600px) {
+            .container {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>PLATEFORME STAGES</h1>
+    <p>Espace entreprise - Modification d'une offre</p>
+</header>
+
+<div class="container">
+
+    <h2>Modifier mon offre de stage</h2>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="message">{{ message }}</div>
+        {% endfor %}
+    {% endif %}
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <div class="champ">
+            <label for="titre">Titre de l'offre</label>
+            <input
+                type="text"
+                id="titre"
+                name="titre"
+                value="{{ offre.titre }}"
+                required
+            >
+        </div>
+
+        <div class="champ">
+            <label for="description">Description</label>
+            <textarea
+                id="description"
+                name="description"
+                required
+            >{{ offre.description }}</textarea>
+        </div>
+
+        <div class="champ">
+            <label for="domaine">Domaine</label>
+            <input
+                type="text"
+                id="domaine"
+                name="domaine"
+                value="{{ offre.domaine }}"
+                required
+            >
+        </div>
+
+        <div class="champ">
+            <label for="duree">Durée du stage</label>
+            <input
+                type="text"
+                id="duree"
+                name="duree"
+                value="{{ offre.duree }}"
+                required
+            >
+        </div>
+
+        <div class="champ">
+            <label for="date_limite">Date limite</label>
+            <input
+                type="date"
+                id="date_limite"
+                name="date_limite"
+                value="{{ offre.date_limite|date:'Y-m-d' }}"
+                required
+            >
+        </div>
+
+        <div class="boutons">
+
+            <button type="submit">
+                Enregistrer les modifications
+            </button>
+
+            <a href="{% url 'entreprise_candidatures' %}"
+               class="retour">
+                Annuler
+            </a>
+
+        </div>
+
+    </form>
+
+</div>
+
+</body>
+</html>
