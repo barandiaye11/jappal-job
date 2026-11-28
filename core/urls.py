@@ -21,10 +21,5 @@ urlpatterns = [
     path('inscription-entreprise/',views.inscription_entreprise,name='inscription_entreprise'),
     path('entreprise/modifier-offre/<int:offre_id>/',views.modifier_offre,name='modifier_offre'),
     path('entreprise/supprimer-offre/<int:offre_id>/',views.supprimer_offre,name='supprimer_offre'),
-    path(
-    'entreprise/supprimer-offre/<int:offre_id>/',
-    views.supprimer_offre,
-    name='supprimer_offre'
-),
     
 ]

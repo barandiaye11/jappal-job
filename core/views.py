@@ -4,9 +4,8 @@ from django.contrib.auth.decorators import login_required
 from django.contrib.auth.models import User
 from django.contrib import messages
 from django.shortcuts import render, redirect, get_object_or_404
-from .models import Etudiant, Entreprise, OffreStage, Candidature, MessageContact
-from .models import Etudiant, Candidature, OffreStage
-from .models import Notification
+from .models import (Etudiant, Entreprise, OffreStage, Candidature,
+                     MessageContact, Notification)
 
 
 def accueil(request):
@@ -180,9 +179,8 @@ def offres_stage(request):
 
 @login_required(login_url='connexion')
 def postuler(request, offre_id):
-
     if request.method != "POST":
-        return redirect('offres_stage')
+        return redirect("offres_stage")
 
     offre = get_object_or_404(
         OffreStage,
@@ -194,19 +192,19 @@ def postuler(request, offre_id):
         utilisateur=request.user
     ).first()
 
-    if not etudiant:
+    if etudiant is None:
         messages.error(
             request,
-            "Vous devez avoir un profil étudiant pour postuler."
+            "Seuls les étudiants peuvent postuler à une offre."
         )
-        return redirect('offres_stage')
+        return redirect("offres_stage")
 
     if not etudiant.cv:
-       messages.warning(
-        request,
-        "Veuillez déposer votre CV avant de postuler."
-    )
-    return redirect('ajouter_cv')
+        messages.warning(
+            request,
+            "Veuillez déposer votre CV avant de postuler."
+        )
+        return redirect("ajouter_cv")
 
     candidature, cree = Candidature.objects.get_or_create(
         etudiant=etudiant,
@@ -218,14 +216,13 @@ def postuler(request, offre_id):
             request,
             "Votre candidature a été envoyée avec succès !"
         )
-        return redirect('mes_candidatures')
+    else:
+        messages.warning(
+            request,
+            "Vous avez déjà postulé à cette offre."
+        )
 
-    messages.warning(
-        request,
-        "Vous avez déjà postulé à cette offre."
-    )
-
-    return redirect('mes_candidatures')
+    return redirect("mes_candidatures")
 
 
 @login_required
@@ -236,19 +233,6 @@ def mes_candidatures(request):
         'offre',
         'offre__entreprise'
     ).order_by('-date_candidature')
-
-    return render(
-        request,
-        'core/mes_candidatures.html',
-        {'candidatures': candidatures}
-    )
-
-
-@login_required
-def mes_candidatures(request):
-    candidatures = Candidature.objects.filter(
-        etudiant__utilisateur=request.user
-    ).select_related('offre', 'offre__entreprise')
 
     return render(
         request,
@@ -497,7 +481,6 @@ def contact(request):
     return redirect('accueil')
 
 
-from django.shortcuts import get_object_or_404
 
 @login_required(login_url='connexion')
 def detail_offre(request, offre_id):
@@ -549,64 +532,51 @@ def profil_etudiant(request, etudiant_id):
 
 @login_required(login_url='connexion')
 def ajouter_cv(request):
-
     etudiant = get_object_or_404(
         Etudiant,
         utilisateur=request.user
     )
 
-    if request.method == 'POST':
-
-        fichier = request.FILES.get('cv')
+    if request.method == "POST":
+        fichier = request.FILES.get("cv")
 
         if not fichier:
-            messages.error(
-                request,
-                "Veuillez sélectionner un CV."
-            )
-            return redirect('ajouter_cv')
+            messages.error(request, "Veuillez sélectionner un CV.")
+            return redirect("ajouter_cv")
 
-        # Vérifier l'extension PDF
-        if not fichier.name.lower().endswith('.pdf'):
-            messages.error(
-                request,
-                "Veuillez sélectionner un fichier PDF."
-            )
-            return redirect('ajouter_cv')
-
-        # Vérifier la taille : maximum 5 Mo
         if fichier.size > 5 * 1024 * 1024:
-            messages.error(
-                request,
-                "Votre CV ne doit pas dépasser 5 Mo."
-            )
-            return redirect('ajouter_cv')
+            messages.error(request, "Votre CV ne doit pas dépasser 5 Mo.")
+            return redirect("ajouter_cv")
 
-        # Vérifier le type MIME
-        if fichier.content_type != 'application/pdf':
-            messages.error(
-                request,
-                "Le fichier sélectionné n'est pas reconnu comme PDF."
-            )
-            return redirect('ajouter_cv')
+        # Le type MIME fourni par le navigateur n'est pas toujours fiable.
+        # On vérifie donc aussi la signature réelle du fichier PDF.
+        if not fichier.name.lower().endswith(".pdf"):
+            messages.error(request, "Veuillez sélectionner un fichier PDF.")
+            return redirect("ajouter_cv")
 
-        # Enregistrer le CV
+        signature = fichier.read(5)
+        fichier.seek(0)
+        if signature != b"%PDF-":
+            messages.error(request, "Le fichier sélectionné n'est pas un PDF valide.")
+            return redirect("ajouter_cv")
+
+        ancien_cv = etudiant.cv
         etudiant.cv = fichier
-        etudiant.save(update_fields=['cv'])
+        etudiant.save(update_fields=["cv"])
 
-        messages.success(
-            request,
-            "Votre CV a été enregistré avec succès !"
-        )
+        # Supprimer l'ancien fichier après l'enregistrement du nouveau.
+        if ancien_cv and ancien_cv.name != etudiant.cv.name:
+            ancien_cv.delete(save=False)
 
-        return redirect('tableau_de_bord')
+        messages.success(request, "Votre CV a été enregistré avec succès !")
+        return redirect("tableau_de_bord")
 
     return render(
         request,
-        'core/ajouter_cv.html',
-        {'etudiant': etudiant}
+        "core/ajouter_cv.html",
+        {"etudiant": etudiant}
     )
-    
+
 
 @login_required(login_url='connexion')
 def mes_notifications(request):
@@ -658,11 +628,6 @@ def marquer_notification_lue(request, notification_id):
     return redirect('mes_notifications')
 
 
-from django.contrib.auth.models import User
-from django.contrib.auth import login
-from django.contrib import messages
-from django.shortcuts import render, redirect
-from .models import Entreprise
 
 def inscription_entreprise(request):
 
