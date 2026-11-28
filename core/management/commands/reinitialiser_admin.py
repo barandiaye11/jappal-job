@@ -1,4 +1,5 @@
-from getpass import getpass
+
+import os
 
 from django.core.management.base import BaseCommand, CommandError
 from django.contrib.auth import get_user_model
@@ -10,14 +11,17 @@ class Command(BaseCommand):
     def handle(self, *args, **options):
         User = get_user_model()
 
-        password = getpass("Nouveau mot de passe : ")
-        confirmation = getpass("Confirme le mot de passe : ")
+        password = os.environ.get("DJANGO_ADMIN_RESET_PASSWORD")
 
         if not password:
-            raise CommandError("Le mot de passe ne peut pas être vide.")
+            raise CommandError(
+                "La variable DJANGO_ADMIN_RESET_PASSWORD est absente."
+            )
 
-        if password != confirmation:
-            raise CommandError("Les deux mots de passe ne correspondent pas.")
+        if len(password) < 12:
+            raise CommandError(
+                "Le mot de passe doit contenir au moins 12 caractères."
+            )
 
         user, created = User.objects.get_or_create(
             username="BARA"
